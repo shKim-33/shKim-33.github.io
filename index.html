@@ -26,7 +26,8 @@ nav i{display:block;font:500 12px ui-monospace,Consolas,monospace;font-style:nor
 nav b{display:block;margin-top:8px;font-size:clamp(24px,3vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.2}
 nav b::after{content:"→";display:inline-block;margin-left:.35em;color:var(--pass);transition:transform .2s}
 nav a:hover b::after,nav a:focus-visible b::after{transform:translateX(.25em)}
-nav span{display:block;margin-top:10px;max-width:30em;font-size:clamp(14px,1.15vw,17px);color:#b9bec6}
+nav em{display:block;margin-top:12px;font-style:normal;font-weight:700;font-size:clamp(14px,1.15vw,17px)}
+nav span{display:block;margin-top:6px;max-width:30em;font-size:clamp(14px,1.15vw,17px);color:#b9bec6}
 nav a:focus-visible{outline:2px solid var(--pass);outline-offset:-2px}
 .contact{margin-top:clamp(20px,3.4vh,36px);display:flex;gap:clamp(16px,2.4vw,36px);flex-wrap:wrap;font-size:clamp(14px,1.1vw,17px)}
 .contact a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
@@ -41,16 +42,18 @@ nav a:focus-visible{outline:2px solid var(--pass);outline-offset:-2px}
 <main>
   <p class="eyebrow">게임 클라이언트 프로그래머</p>
   <h1>김석호</h1>
-  <p class="say">같은 프로젝트를 두 가지 관점으로 정리했습니다.</p>
+  <p class="say">DirectX 프로젝트의 구현과 Unity 프로젝트의 AI 협업을 나눠 정리했습니다.</p>
   <nav aria-label="포트폴리오">
     <a href="cpp-portfolio/">
-      <i>C++ · DirectX 11 · HLSL</i>
+      <i>C++ · DirectX 9 / 11 · HLSL</i>
       <b>구현과 문제 해결</b>
+      <em>Expedition 33 · Gunfire Reborn · Cult of the Lamb · Skul 모작</em>
       <span>이펙트 시스템과 툴, 충돌 판정, 그림자 렌더링을 어떻게 구현했고 막힌 문제를 어떻게 풀었는지 담았습니다.</span>
     </a>
     <a href="ai-portfolio/">
-      <i>Claude Code · Codex · Unity MCP</i>
+      <i>Unity · Claude Code · Codex · Unity MCP</i>
       <b>AI 협업 방식</b>
+      <em>Destiny Overclock · SinkPoint</em>
       <span>설계 · 결정 · 검증은 직접 맡고, 조사 · 작성 · 반복 작업은 AI에 단계별로 맡긴 과정을 담았습니다.</span>
     </a>
   </nav>
