@@ -788,11 +788,11 @@ img{display:block}
   <div class="ex-shade"></div>
   <div class="eyebrow">Clair Obscur: Expedition 33 모작 · 2026.05–07 · 프로그래머 8인 팀 · C++20 · DirectX 11 · HLSL(Compute Shader)</div>
   <h2 class="ex-title">Expedition<br>33 모작</h2>
-  <p class="say">프로그래머 8명이 함께 만든 모작에서 이펙트를 혼자 맡았습니다. 이펙트 런타임 설계부터 이펙트를 만드는 툴(EffectEditor), 게임 안 전투 이펙트까지 만들었습니다.</p>
+  <p class="say">프로그래머 8명이 함께 만든 모작에서 이펙트 파트를 혼자 맡았습니다. 런타임 설계부터 제작 툴(EffectEditor), 인게임 전투 VFX까지 만들었습니다.</p>
   <dl class="who">
-    <div class="goal"><dt>목적</dt><dd>팀이 요구하는 전투 VFX를 만들려고 이펙트 시스템과 툴을 개발했습니다. 그 툴로 메인 VFX를 만들면서 팀원도 쓸 수 있게 다듬었습니다.</dd></div>
+    <div class="goal"><dt>목적</dt><dd>팀이 요구하는 전투 VFX를 구현하기 위해 이펙트 시스템과 툴을 개발했습니다. 그 툴로 메인 VFX를 만들면서 팀원도 쓸 수 있게 다듬었습니다.</dd></div>
     <div><dt>맡은 것</dt><dd>이펙트 런타임 · 독립 EffectEditor · 메인 전투 VFX · 일부 화면 후처리 효과(흑백 연출·Flash)</dd></div>
-    <div><dt>팀원이 맡은 것</dt><dd>화면 효과 틀 · Stencil bit0 · 디퍼드·MRT</dd></div>
+    <div><dt>팀원이 맡은 것</dt><dd>후처리 틀 · Stencil bit0 · 디퍼드·MRT</dd></div>
   </dl>
   <div class="acts">
     <a class="go" href="https://youtu.be/JBuVAdqzew8" target="_blank" rel="noopener">YouTube에서 영상 보기 ↗</a>
@@ -806,7 +806,7 @@ img{display:block}
     <div class="layer shot ex-light">
       <video data-auto muted loop playsinline preload="none" poster="assets/video/ex_stendhal.webp" src="assets/video/ex_stendhal.mp4"></video>
       <span class="tag k-game"><b>게임 화면</b>스탕달</span>
-      <p class="cap">검 여섯 자루를 자루마다 Mesh 이미터 다섯 개와 Ribbon 하나로 쌓았습니다. Mesh 이미터는 살아 있는 검을 인스턴싱으로 한 번에 그립니다.</p>
+      <p class="cap">검 여섯 자루를 자루마다 Mesh 이미터 다섯 개와 Ribbon 하나로 쌓았습니다. Mesh 이미터는 활성 상태인 검을 인스턴싱으로 한 번에 그립니다.</p>
       <p class="ex-emit"><b>이미터 40개</b><span>Mesh ×30</span><span>Ribbon ×6</span><span>Sprite ×4</span></p>
     </div>
     <div class="layer shot ex-light">
@@ -836,7 +836,7 @@ img{display:block}
 <section class="intro head" data-p="ex">
   <div class="eyebrow">사례 01 <span class="sk">성능 · 최적화</span><span class="sk">렌더링</span></div>
   <h2><u>Compute Shader로 갱신하고 Indirect Draw로 그리는</u> GPU 파티클</h2>
-  <p>파티클 상태는 GPU 버퍼에 두고, 매 프레임 compute 셰이더가 슬롯마다 갱신해 그릴 데이터를 만듭니다. 그 결과를 GPU 안에서 복사해 Indirect Draw로 그립니다. 그래서 그리는 과정에서 CPU가 파티클을 하나씩 다루거나 되읽지 않습니다.</p>
+  <p>파티클 상태는 GPU 버퍼에 두고, 매 프레임 compute 셰이더가 슬롯마다 갱신해 그릴 데이터를 만듭니다. 그 결과를 GPU 안에서 복사해 Indirect Draw로 그립니다. 그래서 그리는 과정에서 CPU가 파티클을 하나씩 다루거나 CPU로 다시 읽어 오지(리드백) 않습니다.</p>
 </section>
 
 <section class="row wide" data-p="ex">
@@ -850,16 +850,16 @@ img{display:block}
         </div>
       </div>
       <div class="ex-lane ex-gpu">
-        <div class="ex-lane-h"><b>GPU</b><span>갱신 · 그릴 데이터 · 그리기 인자까지</span></div>
+        <div class="ex-lane-h"><b>GPU</b><span>갱신 · 그릴 데이터 · 드로우 인자까지</span></div>
         <div class="ex-boxes">
           <div class="ex-box"><b>슬롯 상태 버퍼</b><span>나이 · 수명 · 활성 · seed, 프레임 사이에도 남음</span></div>
           <div class="ex-box"><b>Compute Shader</b><span>슬롯 1개 = 스레드 1개, 갱신 · 스폰 · 정점 기록</span></div>
-          <div class="ex-box"><b>GPU 안에서 복사</b><span>정점 버퍼 → 인스턴스 버퍼<br>인자 버퍼 → 그리기 인자</span></div>
+          <div class="ex-box"><b>GPU 안에서 복사</b><span>정점 버퍼 → 인스턴스 버퍼<br>인자 버퍼 → 드로우 인자(Indirect Args)</span></div>
           <div class="ex-box"><b>Indirect Draw</b><span>GPU가 쓴 인자로 한 번에 그림</span></div>
         </div>
       </div>
     </div>
-    <p class="ex-noread">✕ 그리기 경로에 되읽기 없음</p>
+    <p class="ex-noread">✕ 그리기 경로에 CPU 리드백 없음</p>
   </div>
   <div class="txt">
     <p>CPU가 넘기는 것은 <b>스폰 요청 수, 시간, 재생 순번 같은 값 몇 개뿐</b>입니다.</p>
@@ -876,11 +876,11 @@ _context-&gt;<i>DrawIndexedInstancedIndirect</i>(_indirectArgsBuffer.<i>Get</i>(
   </div>
   <div class="txt">
     <ol class="steps">
-      <li><span><b>인자 초기화</b>그릴 개수 · 스폰 카운터를 0으로</span></li>
-      <li><span><b>Dispatch</b>슬롯 수를 64로 나눠 올림한 그룹 수. 슬롯 150개면 3그룹</span></li>
-      <li><span><b>인스턴스 복사</b>입자별 데이터를 인스턴스 버퍼로</span></li>
-      <li><span><b>인자 복사</b>출력 인자를 그리기 인자 버퍼로</span></li>
-      <li><span><b>Indirect Draw</b>GPU가 쓴 인자로 인스턴싱 한 번에</span></li>
+      <li><span><b>인자 초기화</b>그릴 개수와 스폰 카운터를 0으로 되돌린다</span></li>
+      <li><span><b>Dispatch</b>슬롯 수를 64로 나눠 올림한 만큼 그룹을 띄운다. 슬롯 150개면 3그룹이다</span></li>
+      <li><span><b>인스턴스 복사</b>입자별 데이터를 인스턴스 버퍼로 복사한다</span></li>
+      <li><span><b>인자 복사</b>출력 인자를 드로우 인자 버퍼로 복사한다</span></li>
+      <li><span><b>Indirect Draw</b>GPU가 쓴 인자로 인스턴싱해 한 번에 그린다</span></li>
     </ol>
   </div>
 </section>
@@ -906,7 +906,7 @@ _context-&gt;<i>DrawIndexedInstancedIndirect</i>(_indirectArgsBuffer.<i>Get</i>(
           <p class="cap ex-say0">언리얼 Cascade 파티클 시스템처럼, 에디터에서 정한 지연, 재생 시간, 반복 횟수대로 실제로 재생되게 했습니다. <span>예시: 지연 0.05초 · 재생 0.30초, 이번 프레임 0.15초</span></p>
           <p class="cap ex-say1">재생 구간에서는 이번 반복이 끝나는 지점까지만 쓰고, 남은 시간은 다음 반복으로 넘깁니다.</p>
           <p class="cap ex-say2">지연 구간에서는 지연이 끝나는 지점까지만 시간을 씁니다.</p>
-          <p class="cap ex-say3">while을 세 번 돌며 나눠 씁니다. 스폰은 재생 몫(0.07 + 0.03초)만큼만 셉니다.</p>
+          <p class="cap ex-say3">while을 세 번 돌며 나눠 씁니다. 스폰은 재생 구간(0.07 + 0.03초)에 대해서만 계산합니다.</p>
         </div>
       </div>
     </div>
@@ -946,7 +946,7 @@ _context-&gt;<i>DrawIndexedInstancedIndirect</i>(_indirectArgsBuffer.<i>Get</i>(
       <li><span><b>지연 구간</b>지연이 끝나는 지점까지만 시간을 쓴다</span></li>
       <li><span><b>재생 구간</b>이번 반복이 끝나는 지점까지만 쓰고, 남은 시간은 다음 반복으로 넘긴다</span></li>
       <li><span><b>스폰은 재생한 시간만큼</b>지연 구간은 빼고, 재생 구간 길이로만 스폰 개수를 센다</span></li>
-      <li><span><b>다시 재생해도 같은 랜덤</b>첫 스폰의 순번을 GPU로 넘긴다. GPU는 이 순번으로 난수를 정한다</span></li>
+      <li><span><b>결정적 난수</b>첫 스폰의 순번을 GPU로 넘긴다. GPU는 재생 시드와 이 순번으로 난수를 정해, 같은 시드로 다시 재생하면 같은 결과가 나온다</span></li>
     </ol>
   </div>
 </section>
@@ -1068,7 +1068,7 @@ EffectEmitterFactory::<i>Create_EffectEmitter</i>(
     <span class="tag k-code"><b>Client</b>EffectEmitterRegistration.cpp · 시작할 때 Client가 등록</span>
   </div>
   <div class="txt">
-    <h3>Effect 틀은 Engine에, 이미터 세부 구현은 Client에</h3>
+    <h3>Effect 프레임워크는 Engine에, 이미터 세부 구현은 Client에</h3>
     <p>재생 · 생성 규칙은 Engine(DLL)에, 종류별 구현은 Client(static lib)에 둡니다. 실제 이미터 6종은 시작할 때 Factory에 등록해, <b>공용 프레임워크(Engine)가 게임 코드(Client)에 의존하지 않습니다.</b></p>
     <p class="sub">EffectEditor · 메인 에디터 · 게임이 같은 Client lib을 링크하므로, 에디터에서 본 이펙트가 같은 이미터 코드로 재생됩니다.</p>
   </div>
@@ -1095,7 +1095,7 @@ EffectEmitterFactory::<i>Create_EffectEmitter</i>(
   <h2>Gunfire<br>Reborn <small class="gf-sm">모작</small></h2>
   <p class="say">DirectX 11 수업 프레임워크를 다듬고 확장해, 레벨 에디터, 전투, 렌더링까지 구현한 3D 개인 프로젝트입니다.</p>
   <dl class="who">
-    <div class="goal"><dt>목적</dt><dd>DirectX 11과 프레임워크 구조를 익히려고, 수업 프레임워크를 다듬고 확장하며 충돌, 전투, 렌더링을 구현했습니다.</dd></div>
+    <div class="goal"><dt>목적</dt><dd>DirectX 11과 프레임워크 구조를 익히기 위해, 수업 프레임워크를 다듬고 확장하며 충돌, 전투, 렌더링을 구현했습니다.</dd></div>
     <div><dt>직접 구현한 것</dt><dd>GameLogic 층 분리 · 레벨 에디터 · 게임플레이(플레이어 행동 · 몬스터 AI · 히트스캔 · 충돌 판정) · 그림자 · 외곽선 렌더링</dd></div>
   </dl>
   <div class="acts">
@@ -1109,9 +1109,9 @@ EffectEmitterFactory::<i>Create_EffectEmitter</i>(
   <div class="pin">
     <div class="eyebrow">플레이 화면 · 보스 패턴 4종</div>
     <div class="track">
-      <figure><video data-auto muted loop playsinline preload="none" poster="assets/video/gf_pillar.webp" src="assets/video/gf_pillar.mp4"></video><figcaption><i class="mono">01</i>바위 기둥 · 바닥 경고 뒤에 솟고, 뒤에 서면 레이저를 막는다</figcaption></figure>
-      <figure><video data-auto muted loop playsinline preload="none" poster="assets/video/gf_rock.webp" src="assets/video/gf_rock.mp4"></video><figcaption><i class="mono">02</i>추적 바위 · 돌 6개를 차례로 쏘고, 쏴서 부술 수 있다</figcaption></figure>
-      <figure><video data-auto muted loop playsinline preload="none" poster="assets/video/gf_fist.webp" src="assets/video/gf_fist.mp4"></video><figcaption><i class="mono">03</i>주먹 발사 · 직선으로 날아와 피할 수 있다</figcaption></figure>
+      <figure><video data-auto muted loop playsinline preload="none" poster="assets/video/gf_pillar.webp" src="assets/video/gf_pillar.mp4"></video><figcaption><i class="mono">01</i>바위 기둥 · 바닥 경고 후 솟아오르고, 기둥 뒤에 숨으면 레이저를 막을 수 있다</figcaption></figure>
+      <figure><video data-auto muted loop playsinline preload="none" poster="assets/video/gf_rock.webp" src="assets/video/gf_rock.mp4"></video><figcaption><i class="mono">02</i>추적 바위 · 돌 6개를 차례로 발사하고, 사격으로 파괴할 수 있다</figcaption></figure>
+      <figure><video data-auto muted loop playsinline preload="none" poster="assets/video/gf_fist.webp" src="assets/video/gf_fist.mp4"></video><figcaption><i class="mono">03</i>주먹 발사 · 직선 궤도로 날아오는 투사체</figcaption></figure>
       <figure><video data-auto muted loop playsinline preload="none" poster="assets/video/gf_laser.webp" src="assets/video/gf_laser.mp4"></video><figcaption><i class="mono">04</i>레이저 · 경고 2초 뒤 방향을 고정하고 쏜다</figcaption></figure>
     </div>
   </div>
@@ -1121,7 +1121,7 @@ EffectEmitterFactory::<i>Create_EffectEmitter</i>(
 <section class="intro head" data-p="gf">
   <div class="eyebrow">사례 01 <span class="sk">수학 · 물리</span><span class="sk">C++</span></div>
   <h2>OBB가 겹친 <u>방향과 깊이</u>를 직접 구한다</h2>
-  <p>면 법선 6개와 변 방향 외적 9개, 15개 축에 두 상자를 차례로 투영합니다. 하나라도 갈라지면 충돌이 아니고, 모두 겹치면 가장 얕은 축이 법선과 깊이가 됩니다.</p>
+  <p>면 법선 6개와 변 방향 외적 9개, 15개 축에 두 상자를 차례로 투영합니다. 하나라도 갈라지면 충돌이 아니고, 모두 겹치면 가장 얕게 겹친 축이 충돌 법선이 되고, 그 겹침량이 침투 깊이가 됩니다.</p>
 </section>
 
 <section class="row wide" data-p="gf">
@@ -1218,7 +1218,7 @@ EffectEmitterFactory::<i>Create_EffectEmitter</i>(
   </div>
   <div class="txt">
     <div class="k">충돌체 추가<b>캡슐은 결국 선분 하나</b></div>
-    <p>상자로는 세로로 긴 몸을 덮을 수 없어 캡슐을 더했습니다. <b>선분과 상자에서 가장 가까운 점만 찾으면 나머지는 구와 똑같이 풀립니다.</b></p>
+    <p>상자로는 캐릭터의 세로로 긴 몸을 정확히 감싸기 어려워 캡슐을 더했습니다. <b>선분과 상자에서 가장 가까운 점만 찾으면 나머지는 구와 똑같이 풀립니다.</b></p>
     <p class="sub">선분을 상자 로컬로 옮기면 상자가 축에 정렬돼 거리 계산이 단순해집니다. 선분 위의 점 P(t) = 시작 + t · 방향에서 상자까지의 거리²가 가장 작은 t를 삼분 탐색으로 찾습니다.</p>
   </div>
 </section>
@@ -1284,7 +1284,7 @@ out.selectedEndPointWorld = monsterHit.hitPositionWorld;
 <!-- G7 · 사례 03: 그림자 (PPT 8장) -->
 <section class="intro head" data-p="gf">
   <div class="eyebrow">사례 03 <span class="sk">성능 · 최적화</span><span class="sk">렌더링</span></div>
-  <h2>가까운 그림자는 <u>캐스케이드</u>, 멈춘 물체는 <u>정적 맵</u></h2>
+  <h2>가까운 그림자는 <u>캐스케이드</u>, 정적 오브젝트는 <u>미리 구운 맵</u></h2>
   <p>햇빛으로 쓰는 방향광 하나를 두고, 그 방향으로 그림자 카메라를 맞춥니다. 디퍼드 조명에는 이 빛에만 그림자를 적용합니다.</p>
 </section>
 
@@ -1319,9 +1319,9 @@ out.selectedEndPointWorld = monsterHit.hitPositionWorld;
   </div>
   <div class="txt">
     <ol class="steps">
-      <li><span><b>깊이 18m 이하</b>가까운 단</span></li>
-      <li><span><b>60m 이하</b>먼 단</span></li>
-      <li><span><b>정적 맵과 합성</b>더 어두운 쪽</span></li>
+      <li><span><b>깊이 18m 이하</b>가까운 단 맵에서 그림자를 읽는다</span></li>
+      <li><span><b>60m 이하</b>먼 단 맵에서 그림자를 읽는다</span></li>
+      <li><span><b>정적 맵과 합성</b>두 결과 중 더 어두운 쪽을 쓴다</span></li>
     </ol>
   </div>
 </section>
@@ -1372,7 +1372,7 @@ out.selectedEndPointWorld = monsterHit.hitPositionWorld;
     <img class="gf-hier" src="assets/img/gf/GF_13_body_hierarchy_1.webp" alt="" loading="lazy">
   </div>
   <div class="txt story">
-    <div class="k bad">증상<b>무기 애니메이션의 팔 움직임이 몸통에 안 붙음</b></div>
+    <div class="k bad">증상<b>무기 애니메이션의 팔 움직임이 몸통 뼈대에 적용되지 않음</b></div>
     <p>무기 애니메이션에는 팔 움직임이 같이 들어 있는데, 팔은 플레이어 몸통 모델의 뼈대입니다. 뼈대가 다르면 변환한 애니메이션이 붙지 않았습니다.</p>
     <div class="k">시도<b>런타임 포즈 전달 → 상체 클립 분리</b></div>
     <p>먼저 무기 쪽 상체 포즈를 몸통의 같은 이름 본으로 넘겨 봤습니다. 누적 행렬이 아닌 로컬 포즈로 넘겨야 했고, 몸통이 무기보다 먼저 갱신되는 순서도 걸렸습니다. 다음에는 변환 툴에서 상체 클립만 따로 뽑아 몸통이 직접 재생하게 하는 쪽으로 바꿨습니다.</p>
@@ -1416,7 +1416,7 @@ out.selectedEndPointWorld = monsterHit.hitPositionWorld;
 <section class="intro head long">
   <div class="eyebrow">사례 01 <span class="sk">구조 설계</span><span class="sk">게임 시스템</span></div>
   <h2>플레이어 코드를 컴포넌트로 나누고, <u>무기마다 다른 1~3타</u>를 얹었습니다</h2>
-  <p>PlayerController에 모여 있던 입력, 이동, 공격을 PlayerInput, PlayerMovement, PlayerAttack 컴포넌트로 나눴습니다. 건축도 같은 구조로 더했고, 팀원들도 스킬과 채집을 같은 방식으로 만들었습니다. 공격은 앞 타가 끝나기 전에 누르면 다음 타로 이어지고, 맞는 순간 히트 스톱과 넉백이 들어갑니다.</p>
+  <p>PlayerController에 모여 있던 입력, 이동, 공격을 PlayerInput, PlayerMovement, PlayerAttack 컴포넌트로 나눴습니다. 건축도 같은 구조로 더했고, 팀원들도 스킬과 채집을 같은 방식으로 만들었습니다. 무기마다 1~3타와 강공격을 AttackInfo 표(지속 시간, 히트박스 구간, 선입력 시점, 피해 배율, 넉백, 히트 스톱)로 두고, 공격 갱신 함수 하나가 현재 무기의 표를 읽어 처리합니다. 무기가 달라도 공격 코드는 하나입니다.</p>
 </section>
 
 <section class="trio pics">
@@ -1500,7 +1500,7 @@ out.selectedEndPointWorld = monsterHit.hitPositionWorld;
     <span class="tag k-game"><b>게임 화면</b>던전에서 구출한 NPC가 사는 마을</span>
   </div>
   <div class="txt kc">
-    <div class="k">NPC가 할 일을 고르는 순서<b>건축 → 음식 → 작업 → 기도</b></div>
+    <div class="k">NPC가 할 일을 고르는 순서<b>건축 → 식사 → 작업 → 기도</b></div>
     <p>NPC 상태에는 건축, 벌목, 채광, 식사, 기도, 구출, 대화가 있습니다.</p>
     <p class="sub">상태 머신 하나를 동물 NPC 3종이 함께 씁니다.</p>
   </div>
@@ -1509,15 +1509,15 @@ out.selectedEndPointWorld = monsterHit.hitPositionWorld;
 <!-- C5 · 난관: 씬 전환 -->
 <section class="intro head">
   <div class="eyebrow hard">난관과 해결 <span class="sk">문제 해결</span></div>
-  <h2>씬을 넘길 때 <u>이미 해제된 객체를 참조</u>하던 문제</h2>
+  <h2>씬 전환 중 해제된 객체 참조: <u>렌더 등록 시점과 남은 콜백</u></h2>
 </section>
 
 <section class="row solo">
   <div class="txt story">
     <div class="k bad">증상<b>씬 전환 중 해제된 객체 참조</b></div>
-    <p>씬을 넘기는 도중, 이미 해제된 객체를 참조하는 일이 있었습니다.</p>
-    <div class="k">해결<b>정리 단계 추가, 렌더 큐 등록 시점 조정</b></div>
-    <p><b>씬을 해제하기 전에 정리 단계를 추가하고, 렌더 큐에 등록하는 시점을 조정했습니다.</b></p>
+    <p>객체가 Update에서 렌더 큐에 등록되는데, 소멸 예정 객체는 LateUpdate에서 해제돼 큐에 해제된 포인터가 남았습니다. 보스 씬이 this를 붙잡은 콜백도 씬 전환 뒤에 남는 카메라에 걸려 있었습니다.</p>
+    <div class="k">해결<b>렌더 등록을 소멸 확인 뒤로, 씬 해제 전 콜백 정리</b></div>
+    <p><b>렌더 등록을 LateUpdate의 소멸 확인 뒤로 옮기고, 씬을 지우기 직전에 콜백을 끊는 PreDestroy_Scene()을 더했습니다.</b></p>
     <div class="k">결과<b>Player와 Camera를 이어 씀</b></div>
     <p>Player와 Camera는 키로 조회해 없을 때만 만드는 헬퍼로 바꿔, 스테이지가 바뀌어도 같은 객체를 이어 씁니다.</p>
   </div>
@@ -1561,17 +1561,17 @@ out.selectedEndPointWorld = monsterHit.hitPositionWorld;
   <div>
     <img src="assets/img/skul/sk_head_before.webp" alt="" loading="lazy">
     <span class="tag k-game"><b>게임 화면</b>리틀본</span>
-    <p class="cap">체력 100 · 기본 공격 피해 20 · 좁은 범위</p>
+    <p class="cap">기본 머리 · 좁은 공격 범위</p>
   </div>
   <div>
     <img src="assets/img/skul/sk_head_after.webp" alt="" loading="lazy">
     <span class="tag k-game"><b>게임 화면</b>다크팔라딘</span>
-    <p class="cap">체력 1000 · 피해 50 · 넓은 범위</p>
+    <p class="cap">체력과 피해가 크게 오르고, 공격 범위가 넓어짐</p>
   </div>
   <div>
     <img src="assets/img/skul/sk_darkcross.webp" alt="" loading="lazy">
     <span class="tag k-game"><b>게임 화면</b>다크팔라딘 스킬, 다크 크로스</span>
-    <p class="cap">넓은 범위에 피해 9999</p>
+    <p class="cap">넓은 범위의 적을 한 번에 처치</p>
   </div>
 </section>
 
